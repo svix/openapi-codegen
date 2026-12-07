@@ -21,24 +21,24 @@ repos:
     hooks:
       - id: actionlint
   - repo: https://github.com/crate-ci/typos
-    rev: bee27e3a4fd1ea2111cf90ab89cd076c870fce14 # frozen: v1.48.0
+    rev: 530a344fe896d73d3051f14d9985d10463c95fba # frozen: v1.53.0
     hooks:
       - id: typos
   - repo: https://github.com/scop/pre-commit-shfmt
-    rev: 05c1426671b9237fb5e1444dd63aa5731bec0dfb # frozen: v3.13.1-1
+    rev: f610ff2b04f2e83e576ee003a985cff981e338fe # frozen: v3.15.0-1
     hooks:
       - id: shfmt
         args: ["--write", "-i", "4", "-ci"]
   - repo: https://github.com/koalaman/shellcheck-precommit
-    rev: 99470f5e12208ff0fb17ab81c3c494f7620a1d8d # frozen: v0.11.0
+    rev: fa7775332effdcc0cc63c567b64307237ac8f875 # frozen: v0.12.0
     hooks:
       - id: shellcheck
-  - repo: https://github.com/hyland/github-actions-ensure-sha-pinned-actions
-    rev: 7957efb76aba0eec7580a9c0392d3e5bec381359 # frozen: v2.0.1
-    hooks:
-      - id: gha-sha-convert
-        args: ["--allowlist", "actions/*"]
   - repo: https://github.com/python-jsonschema/check-jsonschema
-    rev: 6b63472e72e1a91ed8a2f6d483790dfb644fa1d3 # frozen: 0.37.4
+    rev: 5cd68003238a7d47422b94d96a5fa492667cc92c # frozen: 0.40.0
     hooks:
       - id: check-dependabot
+  - repo: https://github.com/zendern/pre-commit-hooks
+    rev: dd049b30b2e71a1352d291d7f6aa794c6f048bd8 # frozen: v1.4.1
+    hooks:
+      - id: gh-actions-lock-verify-local
+      - id: gh-actions-lock-verify # manual stage: run in CI with GH_TOKEN
