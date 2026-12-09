@@ -15,7 +15,7 @@ use crate::{
 };
 use aide::openapi::OpenApi;
 use anyhow::Context;
-use minijinja::{Value, context};
+use minijinja::{Value, context, value::Serde};
 use serde::{Serialize, Serializer};
 
 fn codesample_env(
@@ -118,7 +118,12 @@ fn generate_sample(
                 .request_body_schema_name
                 .as_ref()
                 .map(|req_body_name| recursively_resolve_type(req_body_name, api));
-            let ctx = context! { api, operation, resource_parents, req_body_ty };
+            let ctx = context! {
+                api => Serde(api),
+                operation => Serde(operation),
+                resource_parents,
+                req_body_ty => Serde(req_body_ty),
+            };
 
             let codesample = env.render_str(&source, ctx).unwrap();
             let sample = CodeSample {

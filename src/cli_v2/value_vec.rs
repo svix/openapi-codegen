@@ -13,7 +13,7 @@ impl minijinja::value::Object for ValueVec {
 
     fn call_method(
         self: &Arc<Self>,
-        _state: &minijinja::State<'_, '_>,
+        _state: &mut minijinja::State<'_, '_>,
         method: &str,
         args: &[minijinja::Value],
     ) -> Result<minijinja::Value, minijinja::Error> {
