@@ -7,6 +7,7 @@ use std::{
 use aide::openapi;
 use anyhow::{Context as _, bail, ensure};
 use indexmap::IndexMap;
+use minijinja::value::Serde;
 use serde::{Deserialize, Serialize};
 
 use crate::{JsonValue, utils::get_properties};
@@ -951,7 +952,7 @@ impl minijinja::value::Object for FieldType {
 
     fn call_method(
         self: &Arc<Self>,
-        _state: &minijinja::State<'_, '_>,
+        _state: &mut minijinja::State<'_, '_>,
         method: &str,
         args: &[minijinja::Value],
     ) -> Result<minijinja::Value, minijinja::Error> {
@@ -1102,7 +1103,7 @@ impl minijinja::value::Object for FieldType {
                 let ty = match &**self {
                     FieldType::SchemaRef { inner, .. } => {
                         let i = inner.as_ref().unwrap().clone();
-                        Some(minijinja::Value::from_serialize(i))
+                        Some(minijinja::Value::from(Serde(i)))
                     }
                     _ => None,
                 };

@@ -4,7 +4,7 @@ use anyhow::{Context as _, bail};
 use camino::{Utf8Path, Utf8PathBuf};
 use fs_err as fs;
 use heck::{ToLowerCamelCase, ToSnakeCase as _, ToUpperCamelCase as _};
-use minijinja::{Template, context};
+use minijinja::{Template, context, value::Serde};
 use serde::Deserialize;
 
 use crate::{
@@ -109,7 +109,11 @@ impl Generator<'_> {
                 if operation.has_query_or_header_params() {
                     generated_paths.extend_from_slice(&self.render_tpl(
                         Some(&format!("{}_{}_Options", resource.name, operation.name)),
-                        context! { operation, resource, referenced_components },
+                        context! {
+                            operation => Serde(operation),
+                            resource => Serde(resource),
+                            referenced_components => Serde(&referenced_components),
+                        },
                     )?);
                 }
             }
@@ -138,7 +142,11 @@ impl Generator<'_> {
                 resource.referenced_components_direct().collect();
             generated_paths.extend_from_slice(&self.render_tpl(
                 Some(&resource.name),
-                context! { api, resource, referenced_components },
+                context! {
+                    api => Serde(api),
+                    resource => Serde(resource),
+                    referenced_components => Serde(referenced_components),
+                },
             )?);
             generated_paths.extend_from_slice(
                 &self.generate_api_resources_inner(resource.subresources.values(), api)?,
@@ -156,7 +164,11 @@ impl Generator<'_> {
             let referenced_components = ty.referenced_components();
             generated_paths.extend_from_slice(&self.render_tpl(
                 Some(name),
-                context! { type => ty, referenced_components, output_dir },
+                context! {
+                    type => Serde(ty),
+                    referenced_components => Serde(referenced_components),
+                    output_dir,
+                },
             )?);
         }
 
@@ -164,7 +176,7 @@ impl Generator<'_> {
     }
 
     fn generate_summary(&self, api: &Api) -> anyhow::Result<Vec<Utf8PathBuf>> {
-        self.render_tpl(None, context! { api })
+        self.render_tpl(None, context! { api => Serde(api) })
     }
 
     fn render_tpl(
